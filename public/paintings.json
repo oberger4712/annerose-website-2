@@ -120,7 +120,7 @@
         "image": "images/frida_kahlo.jpg",
         "title": "Frida Kahlo",
         "year": "2026",
-        "medium": "Gouache auf Malkarton",
+        "medium": "Gouache auf Leinwand",
         "dimensions": "30 × 40 cm"
       }
     ]
@@ -262,6 +262,18 @@
         "medium": "Acryl auf Leinwand",
         "dimensions": "50 × 70 cm",
         "hidden": true
+      }
+    ]
+  },
+  "Öl": {
+    "description": "Seit langer Zeit wieder habe ich Ölfarben ausprobiert. Sie sind wasserlöslich, einfach zu handhaben und eröffnen neue Horizonte. Die Farben trocknen viel langsamer als z.B. Acryl und man kann immer wieder neue Bildmomente hinzufügen.",
+    "works": [
+      {
+        "image": "images/blumenstrauss_in_glasvase.jpg",
+        "title": "Blumenstrauß",
+        "year": "2026",
+        "medium": "Öl auf Malkarton",
+        "dimensions": "30 × 40 cm"
       }
     ]
   }
