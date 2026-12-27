@@ -122,6 +122,14 @@
         "year": "2026",
         "medium": "Gouache auf Leinwand",
         "dimensions": "30 × 40 cm"
+      },
+      {
+        "image": "images/kaelte_und_waerme.jpg",
+        "title": "Kälte und Wärme",
+        "year": "2026",
+        "medium": "Gouache auf Leinwand",
+        "dimensions": "30 × 40 cm",
+        "note": "Die kalte und die warme Seite, wie viele Seiten sind wir?"
       }
     ]
   },
