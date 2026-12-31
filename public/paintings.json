@@ -270,6 +270,14 @@
         "medium": "Acryl auf Leinwand",
         "dimensions": "50 × 70 cm",
         "hidden": true
+      },
+      {
+        "image": "images/laechelnde_frau.jpg",
+        "title": "Ein verhaltenes Lächeln",
+        "year": "2026",
+        "medium": "Acryl auf Leinwand",
+        "dimensions": "40 × 50 cm",
+        "note": "Lächelt sie, oder lächelt sie nicht? Manchmal fällt ein Lächeln schwer..."
       }
     ]
   },
