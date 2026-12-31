@@ -1,296 +1,392 @@
-{
-  "Gouache": {
-    "description": "Gouache auf Malkarton: Trocknet schnell, kommt einem schnellen Malstil entgegen und lässt sich nach dem Trocknen gut korrigieren.",
-    "works": [
-      {
-        "image": "images/two-of-us.jpg",
-        "title": "Meine Eltern",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/confidantes.jpg",
-        "title": "Meine Eltern im Gespräch",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/meine_mutter.jpg",
-        "title": "Meine Mutter",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Das hohe Alter zeichnet ihr Gesicht mit den aber immer noch wachen Augen, Leben wird schwer, Sterben auch."
-      },
-      {
-        "image": "images/mein_vater_mit_roter_fliege.jpg",
-        "title": "Mein Vater mit roter Fliege",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/mutter_und_kind.jpg",
-        "title": "Mutter und Kind",
-        "year": "2025",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Mutter und Kind in inniglicher Verbundenheit, mitgegeben ins neue Leben"
-      },
-      {
-        "image": "images/trauer_und_trost.jpg",
-        "title": "Trauer und Trost",
-        "year": "2025",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Wer tröstet hier wen? Wer trauert? Welche Haltung und Augen spenden Trost, welche blicken traurig ins Leere?"
-      },
-      {
-        "image": "images/junge_mit_katze.jpg",
-        "title": "Junge mit Katze",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Ein kleiner Junge hält eine Katze fest im Arm, es geht beiden gut, zufrieden in einer tiefen Ruhe"
-      },
-      {
-        "image": "images/der_traeumer.jpg",
-        "title": "Der Träumer",
-        "year": "2025",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/junge_frau.jpg",
-        "title": "Junge Frau",
-        "year": "2025",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Sie lauscht aufmerksam einer Geschichte."
-      },
-      {
-        "image": "images/frau_mit_faecher.jpg",
-        "title": "Frau mit Fächer",
-        "year": "2025",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Vornehme Frau versteckt sich hinter ihrem Fächer."
-      },
-      {
-        "image": "images/maria_und_jesuskind.jpg",
-        "title": "Maria und Jesuskind",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Die beiden Figuren bilden eine Einheit sowohl bildnerisch als auch in der Farbe ihrer Gesichter. Der intensive Blickkontakt und die Hände von Maria und dem Kind erzählen eine Geschichte von großer Liebe und Innigkeit."
-      },
-      {
-        "image": "images/bruder_telefoniert.jpg",
-        "title": "Mein Bruder telefoniert mit mir",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Hallo, Hallo, ist da jemand? Ja, ich meine dich, genau dich!"
-      },
-      {
-        "image": "images/dorf_in_den_alpen.jpg",
-        "title": "Dorf in den Alpen",
-        "year": "2025",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm",
-        "note": "Eingebettet in Wiesen bei untergehender Sonne schmiegt sich das Dorf an die Berge."
-      },
-      {
-        "image": "images/frau_mit_schwarzem_haar.jpg",
-        "title": "Frau mit schwarzem Haar",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/sommerblumen.jpg",
-        "title": "Sommerblumen",
-        "year": "2026",
-        "medium": "Gouache auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/frida_kahlo.jpg",
-        "title": "Frida Kahlo",
-        "year": "2026",
-        "medium": "Gouache auf Leinwand",
-        "dimensions": "30 × 40 cm"
-      },
-      {
-        "image": "images/kaelte_und_waerme.jpg",
-        "title": "Kälte und Wärme",
-        "year": "2026",
-        "medium": "Gouache auf Leinwand",
-        "dimensions": "30 × 40 cm",
-        "note": "Die kalte und die warme Seite, wie viele Seiten sind wir?"
-      }
-    ]
+[
+  {
+    "image": "images/laechelnde_frau.jpg",
+    "title": "Ein verhaltenes Lächeln",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl mit schwarzer Kreide auf Leinwand",
+    "dimensions": "40 × 50 cm",
+    "added": "2026-12-31",
+    "forSale": true,
+    "note": "Lächelt sie, oder lächelt sie nicht? Manchmal fällt ein Lächeln schwer..."
   },
-  "Acryl": {
-    "description": "Ich male seit Kurzem auch abstrakte Bilder, Farbe, Kontur, Druck, Schaben, Tupfen usw., eine vage Vorstellung von etwas, was entstehen soll und dann kommt eine Dynamik hinzu, die beim figürlichen Malen nicht so deutlich ist. Aus einer Bewegung entsteht eine neue, etwas taucht ab, taucht auf, bleibt wird weggewischt und erscheint in einem neuen Gesicht. Es ist spannend und braucht Mut, weil wenig vorhersehbar ist, weil es einfach kommt oder auch nicht.",
-    "works": [
-      {
-        "image": "images/das_maedchen_mit_dem_perlohrring.jpg",
-        "title": "Das Mädchen mit dem Perlohrring nach Vermeer",
-        "year": "2025",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "50 × 70 cm"
-      },
-      {
-        "image": "images/die_milchmagd.jpg",
-        "title": "Die Milchmagd nach Vermeer",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/schweriner_dom.jpg",
-        "title": "Schweriner Dom",
-        "year": "2025",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/kalt_und_warm.jpg",
-        "title": "Kalt und Warm",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "50 × 70 cm"
-      },
-      {
-        "image": "images/die_mit_traenen_saeen.jpg",
-        "title": "Die mit Tränen säen, werden mit Freuden ernten",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "50 × 70 cm",
-        "note": "Das Licht bricht sich Bahn durch die schwarzen Wolken und vertreibt den Regen."
-      },
-      {
-        "image": "images/ophelia.jpg",
-        "title": "Ophelia",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "50 × 70 cm",
-        "note": "Ophelia liegt mit gebrochenen Augen, bereits entrückt, in einem Schwebezustand zwischen Leben und Tod."
-      },
-      {
-        "image": "images/gruen_und_rot.jpg",
-        "title": "Grün und Rot",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "50 × 70 cm",
-        "note": "Das Rot durchschneidet das Grün mit gewaltiger Kraft."
-      },
-      {
-        "image": "images/dorf_in_den_bergen.jpg",
-        "title": "Dorf in den Bergen",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm",
-        "note": "Die untergehende Sonne ergießt sich über die Berghänge und der aufgehende Mond spiegelt sich im Gebirgsbach."
-      },
-      {
-        "image": "images/untergehende_sonne_im_aufgewühlten_meer.jpg",
-        "title": "Untergehende Sonne im aufgewühlten Meer",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/die_klavierspielerin.jpg",
-        "title": "Die Klavierspielerin nach Vermeer",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm",
-        "note": "Ein junges Mädchen spielt Klavier, wird aber durch ein spannendes Ereignis abgelenkt, was mag das sein?"
-      },
-      {
-        "image": "images/Bruder und  Schwester.jpg",
-        "title": "Bruder und Schwester",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "40 × 50 cm",
-        "note": "Kleiner Bruder und große Schwester in herzlicher Verbundenheit"
-      },
-      {
-        "image": "images/maedchen_mit_zoepfen.jpg",
-        "title": "Mädchen mit Zöpfen",
-        "year": "2025",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/Blumenreigen.jpg",
-        "title": "Blumenreigen",
-        "year": "2025",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/Kind mit schwarzen Haaren.jpg",
-        "title": "Kind mit schwarzen Haaren",
-        "year": "2025",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/maria_liest.jpg",
-        "title": "Die Heilige Familie",
-        "year": "2025",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm",
-        "note": "Maria liest in den Heiligen Schriften und Josef hält behutsam das Jesuskind."
-      },
-      {
-        "image": "images/novembersonne.jpg",
-        "title": "Novembersonne",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm"
-      },
-      {
-        "image": "images/waeldchen_im_sonnenlicht.jpg",
-        "title": "Wäldchen im Sonnenlicht",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "60 × 80 cm",
-        "note": "Der Himmel drohend schwarz, hat sich das Sonnenlicht einen Spalt gesucht und das Wäldchen in ein helles Licht getaucht."
-      },
-      {
-        "image": "images/fantasie_in_rosa_und_gruen.jpg",
-        "title": "Fantasie in Rosa und Grün",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "50 × 70 cm",
-        "hidden": true
-      },
-      {
-        "image": "images/laechelnde_frau.jpg",
-        "title": "Ein verhaltenes Lächeln",
-        "year": "2026",
-        "medium": "Acryl auf Leinwand",
-        "dimensions": "40 × 50 cm",
-        "note": "Lächelt sie, oder lächelt sie nicht? Manchmal fällt ein Lächeln schwer..."
-      }
-    ]
+  {
+    "image": "images/kaelte_und_waerme.jpg",
+    "title": "Kälte und Wärme",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Leinwand",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-12-27",
+    "forSale": true,
+    "note": "Die kalte und die warme Seite, wie viele Seiten sind wir?"
   },
-  "Öl": {
-    "description": "Seit langer Zeit wieder habe ich Ölfarben ausprobiert. Sie sind wasserlöslich, einfach zu handhaben und eröffnen neue Horizonte. Die Farben trocknen viel langsamer als z.B. Acryl und man kann immer wieder neue Bildmomente hinzufügen.",
-    "works": [
-      {
-        "image": "images/blumenstrauss_in_glasvase.jpg",
-        "title": "Blumenstrauß",
-        "year": "2026",
-        "medium": "Öl auf Malkarton",
-        "dimensions": "30 × 40 cm"
-      }
-    ]
+  {
+    "image": "images/blumenstrauss_in_glasvase.jpg",
+    "title": "Blumenstrauß",
+    "year": "2026",
+    "technique": "Öl",
+    "medium": "Öl auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-12-06",
+    "forSale": true
+  },
+  {
+    "image": "images/sommerblumen.jpg",
+    "title": "Sommerblumen",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-12-06",
+    "forSale": true
+  },
+  {
+    "image": "images/frida_kahlo.jpg",
+    "title": "Frida Kahlo",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Leinwand",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-11-29",
+    "forSale": true
+  },
+  {
+    "image": "images/fantasie_in_rosa_und_gruen.jpg",
+    "title": "Fantasie in Rosa und Grün",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "50 × 70 cm",
+    "added": "2026-11-22",
+    "forSale": true,
+    "hidden": true
+  },
+  {
+    "image": "images/waeldchen_im_sonnenlicht.jpg",
+    "title": "Wäldchen im Sonnenlicht",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-11-22",
+    "forSale": true,
+    "note": "Der Himmel drohend schwarz, hat sich das Sonnenlicht einen Spalt gesucht und das Wäldchen in ein helles Licht getaucht."
+  },
+  {
+    "image": "images/frau_mit_schwarzem_haar.jpg",
+    "title": "Frau mit schwarzem Haar",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-11-12",
+    "forSale": true
+  },
+  {
+    "image": "images/novembersonne.jpg",
+    "title": "Novembersonne",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-11-10",
+    "forSale": true
+  },
+  {
+    "image": "images/bruder_telefoniert.jpg",
+    "title": "Mein Bruder telefoniert mit mir",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-11-07",
+    "forSale": true,
+    "note": "Hallo, Hallo, ist da jemand? Ja, ich meine dich, genau dich!"
+  },
+  {
+    "image": "images/maria_und_jesuskind.jpg",
+    "title": "Maria und Jesuskind",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-11-02",
+    "forSale": true,
+    "note": "Die beiden Figuren bilden eine Einheit sowohl bildnerisch als auch in der Farbe ihrer Gesichter. Der intensive Blickkontakt und die Hände von Maria und dem Kind erzählen eine Geschichte von großer Liebe und Innigkeit."
+  },
+  {
+    "image": "images/der_traeumer.jpg",
+    "title": "Der Träumer",
+    "year": "2025",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-10-26",
+    "forSale": true
+  },
+  {
+    "image": "images/junge_frau.jpg",
+    "title": "Junge Frau",
+    "year": "2025",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-10-26",
+    "forSale": true,
+    "note": "Sie lauscht aufmerksam einer Geschichte."
+  },
+  {
+    "image": "images/frau_mit_faecher.jpg",
+    "title": "Frau mit Fächer",
+    "year": "2025",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-10-26",
+    "forSale": true,
+    "note": "Vornehme Frau versteckt sich hinter ihrem Fächer."
+  },
+  {
+    "image": "images/dorf_in_den_alpen.jpg",
+    "title": "Dorf in den Alpen",
+    "year": "2025",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-10-26",
+    "forSale": true,
+    "note": "Eingebettet in Wiesen bei untergehender Sonne schmiegt sich das Dorf an die Berge."
+  },
+  {
+    "image": "images/maria_liest.jpg",
+    "title": "Die Heilige Familie",
+    "year": "2025",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-10-26",
+    "forSale": true,
+    "note": "Maria liest in den Heiligen Schriften und Josef hält behutsam das Jesuskind."
+  },
+  {
+    "image": "images/maedchen_mit_zoepfen.jpg",
+    "title": "Mädchen mit Zöpfen",
+    "year": "2025",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-10-10",
+    "forSale": true
+  },
+  {
+    "image": "images/Blumenreigen.jpg",
+    "title": "Blumenreigen",
+    "year": "2025",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-10-10",
+    "forSale": true
+  },
+  {
+    "image": "images/Kind mit schwarzen Haaren.jpg",
+    "title": "Kind mit schwarzen Haaren",
+    "year": "2025",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-10-10",
+    "forSale": true
+  },
+  {
+    "image": "images/Bruder und  Schwester.jpg",
+    "title": "Bruder und Schwester",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "40 × 50 cm",
+    "added": "2026-09-27",
+    "forSale": true,
+    "note": "Kleiner Bruder und große Schwester in herzlicher Verbundenheit"
+  },
+  {
+    "image": "images/junge_mit_katze.jpg",
+    "title": "Junge mit Katze",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-09-13",
+    "forSale": true,
+    "note": "Ein kleiner Junge hält eine Katze fest im Arm, es geht beiden gut, zufrieden in einer tiefen Ruhe"
+  },
+  {
+    "image": "images/untergehende_sonne_im_aufgewühlten_meer.jpg",
+    "title": "Untergehende Sonne im aufgewühlten Meer",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-09-13",
+    "forSale": true
+  },
+  {
+    "image": "images/die_klavierspielerin.jpg",
+    "title": "Die Klavierspielerin nach Vermeer",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-09-13",
+    "forSale": true,
+    "note": "Ein junges Mädchen spielt Klavier, wird aber durch ein spannendes Ereignis abgelenkt, was mag das sein?"
+  },
+  {
+    "image": "images/dorf_in_den_bergen.jpg",
+    "title": "Dorf in den Bergen",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-09-13",
+    "forSale": true,
+    "note": "Die untergehende Sonne ergießt sich über die Berghänge und der aufgehende Mond spiegelt sich im Gebirgsbach."
+  },
+  {
+    "image": "images/mein_vater_mit_roter_fliege.jpg",
+    "title": "Mein Vater mit roter Fliege",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-08-16",
+    "forSale": false
+  },
+  {
+    "image": "images/die_mit_traenen_saeen.jpg",
+    "title": "Die mit Tränen säen, werden mit Freuden ernten",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "50 × 70 cm",
+    "added": "2026-08-16",
+    "forSale": true,
+    "note": "Das Licht bricht sich Bahn durch die schwarzen Wolken und vertreibt den Regen."
+  },
+  {
+    "image": "images/ophelia.jpg",
+    "title": "Ophelia",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "50 × 70 cm",
+    "added": "2026-08-16",
+    "forSale": true,
+    "note": "Ophelia liegt mit gebrochenen Augen, bereits entrückt, in einem Schwebezustand zwischen Leben und Tod."
+  },
+  {
+    "image": "images/gruen_und_rot.jpg",
+    "title": "Grün und Rot",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "50 × 70 cm",
+    "added": "2026-08-16",
+    "forSale": true,
+    "note": "Das Rot durchschneidet das Grün mit gewaltiger Kraft."
+  },
+  {
+    "image": "images/das_maedchen_mit_dem_perlohrring.jpg",
+    "title": "Das Mädchen mit dem Perlohrring nach Vermeer",
+    "year": "2025",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "50 × 70 cm",
+    "added": "2026-08-01",
+    "forSale": true
+  },
+  {
+    "image": "images/meine_mutter.jpg",
+    "title": "Meine Mutter",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-08-01",
+    "forSale": false,
+    "note": "Das hohe Alter zeichnet ihr Gesicht mit den aber immer noch wachen Augen, Leben wird schwer, Sterben auch."
+  },
+  {
+    "image": "images/mutter_und_kind.jpg",
+    "title": "Mutter und Kind",
+    "year": "2025",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-08-01",
+    "forSale": true,
+    "note": "Mutter und Kind in inniglicher Verbundenheit, mitgegeben ins neue Leben"
+  },
+  {
+    "image": "images/trauer_und_trost.jpg",
+    "title": "Trauer und Trost",
+    "year": "2025",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-08-01",
+    "forSale": true,
+    "note": "Wer tröstet hier wen? Wer trauert? Welche Haltung und Augen spenden Trost, welche blicken traurig ins Leere?"
+  },
+  {
+    "image": "images/die_milchmagd.jpg",
+    "title": "Die Milchmagd nach Vermeer",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-08-01",
+    "forSale": true
+  },
+  {
+    "image": "images/schweriner_dom.jpg",
+    "title": "Schweriner Dom",
+    "year": "2025",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "60 × 80 cm",
+    "added": "2026-08-01",
+    "forSale": true
+  },
+  {
+    "image": "images/kalt_und_warm.jpg",
+    "title": "Kalt und Warm",
+    "year": "2026",
+    "technique": "Acryl",
+    "medium": "Acryl auf Leinwand",
+    "dimensions": "50 × 70 cm",
+    "added": "2026-08-01",
+    "forSale": true
+  },
+  {
+    "image": "images/two-of-us.jpg",
+    "title": "Meine Eltern",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-06-19",
+    "forSale": false
+  },
+  {
+    "image": "images/confidantes.jpg",
+    "title": "Meine Eltern im Gespräch",
+    "year": "2026",
+    "technique": "Gouache",
+    "medium": "Gouache auf Malkarton",
+    "dimensions": "30 × 40 cm",
+    "added": "2026-06-19",
+    "forSale": false
   }
-}
+]

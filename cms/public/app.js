@@ -5,9 +5,11 @@ const SAVE_DELAY = 3000;   // autosave while typing
 const POLL_DELAY = 3000;   // pick up images newly copied into public/images
 
 const state = {
-  data: {},
+  data: [],      // all works, newest first
   images: [],
 };
+
+const panelWork = new WeakMap();   // panel element -> its work
 
 let saveTimer = null;
 let saving = false;
@@ -16,7 +18,7 @@ let dirty = false;
 let saveFailed = false;
 let busy = false;   // a pull or an upload is running
 
-const groupsEl   = document.getElementById('groups');
+const worksEl    = document.getElementById('works');
 const statusEl   = document.getElementById('status');
 const publishEl  = document.getElementById('publish');
 const pullEl     = document.getElementById('pull');
@@ -40,38 +42,35 @@ function thumbUrl(imagePath) {
   return `images/thumbs/${base}-800.webp`;
 }
 
-function workAt(groupName, index) {
-  return state.data[groupName]?.works?.[index];
+// Newest first, like the website. Stable, so works of the same day keep their order.
+function sortWorks() {
+  state.data.sort((a, b) => (b.added ?? '').localeCompare(a.added ?? ''));
+}
+
+// Local date as YYYY-MM-DD (toISOString would be UTC, i.e. yesterday after midnight).
+function today() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 function missingEntries() {
   const available = new Set(state.images);
-  const result = [];
-  for (const [groupName, group] of Object.entries(state.data)) {
-    group.works.forEach((work, index) => {
-      if (!available.has(work.image)) result.push({ groupName, index, work });
-    });
-  }
-  return result;
+  return state.data.filter((work) => !available.has(work.image));
 }
 
 // Images used by an entry other than `self`. The entry's own image is not
 // "taken" — it should stay in the normal list while she is editing it.
 function usedImages(self) {
   const used = new Set();
-  for (const group of Object.values(state.data)) {
-    for (const work of group.works) {
-      if (work !== self && work.image) used.add(work.image);
-    }
+  for (const work of state.data) {
+    if (work !== self && work.image) used.add(work.image);
   }
   return used;
 }
 
-function allMediums() {
-  const values = new Set();
-  for (const group of Object.values(state.data)) {
-    for (const work of group.works) if (work.medium) values.add(work.medium);
-  }
+function allValues(key) {
+  const values = new Set(state.data.map((work) => work[key]).filter(Boolean));
   return [...values].sort((a, b) => a.localeCompare(b, 'de'));
 }
 
@@ -179,8 +178,8 @@ function fillImageOptions(select, work) {
 
 // Choosing an image changes what counts as "already used" everywhere else.
 function refreshImageOptions() {
-  for (const panel of groupsEl.querySelectorAll('.panel')) {
-    const work = workAt(panel.dataset.group, Number(panel.dataset.index));
+  for (const panel of worksEl.querySelectorAll('.panel')) {
+    const work = panelWork.get(panel);
     if (work) fillImageOptions(panel.querySelector('.image-select'), work);
   }
 }
@@ -242,6 +241,51 @@ function dimensionsField(work) {
   return wrap;
 }
 
+function saleField(work) {
+  const wrap = el('label', 'field');
+  wrap.append(el('span', 'field__label', 'Verkäuflich?'));
+  const select = el('select');
+  for (const [value, label] of [
+    ['', '— noch nicht festgelegt —'],
+    ['true', 'Verkäuflich'],
+    ['false', 'Unverkäuflich'],
+  ]) {
+    const option = el('option', null, label);
+    option.value = value;
+    select.append(option);
+  }
+  select.value = typeof work.forSale === 'boolean' ? String(work.forSale) : '';
+  select.addEventListener('change', () => {
+    if (select.value) work.forSale = select.value === 'true';
+    else delete work.forSale;
+    scheduleSave();
+  });
+  wrap.append(select);
+  return wrap;
+}
+
+// Decides the position in the gallery. The list is only re-sorted when she
+// leaves the field — a panel that jumps away while typing would be confusing.
+function addedField(work) {
+  const wrap = el('label', 'field');
+  wrap.append(el('span', 'field__label', 'Hinzugefügt am (neueste stehen oben)'));
+  const input = el('input');
+  input.type = 'date';
+  input.value = work.added ?? '';
+  input.addEventListener('blur', () => {
+    if (input.value === (work.added ?? '')) return;
+    // Emptied or incomplete: keep the previous date.
+    if (!input.value) { input.value = work.added ?? ''; return; }
+    work.added = input.value;
+    sortWorks();
+    // Wait for the click or Tab that caused the blur to finish.
+    setTimeout(() => movePanel(work), 200);
+    scheduleSave();
+  });
+  wrap.append(input);
+  return wrap;
+}
+
 function hiddenField(work, panel) {
   const wrap = el('label', 'field field--wide field--checkbox');
   const input = el('input');
@@ -268,13 +312,26 @@ function iconButton(label, title, onClick, { disabled = false, className = '' } 
   return button;
 }
 
-function createPanel(groupName, index) {
-  const group = state.data[groupName];
-  const work = group.works[index];
+function panelOf(work) {
+  return [...worksEl.querySelectorAll('.panel')].find((panel) => panelWork.get(panel) === work);
+}
 
+// Puts a panel where its work now is in the list. Moves only this one element,
+// so whatever she has started typing elsewhere is left alone.
+function movePanel(work) {
+  const panel = panelOf(work);
+  if (!panel) return;
+  const next = panelOf(state.data[state.data.indexOf(work) + 1]) ?? null;
+  if (panel.nextElementSibling === next) return;
+  const focused = document.activeElement;
+  panel.parentElement.insertBefore(panel, next);
+  if (panel.contains(focused)) focused.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: 'center' });
+}
+
+function createPanel(work) {
   const panel = el('article', 'panel');
-  panel.dataset.group = groupName;
-  panel.dataset.index = String(index);
+  panelWork.set(panel, work);
 
   const thumb = el('div', 'panel__thumb');
   const img = el('img');
@@ -307,10 +364,15 @@ function createPanel(groupName, index) {
       type: 'number',
       attrs: { min: '1900', max: '2100', step: '1' },
     }),
-    textField('Technik', work.medium, (value) => { work.medium = value; scheduleSave(); }, {
+    dimensionsField(work),
+    textField('Technik (zum Sortieren, z. B. Acryl)', work.technique, (value) => { work.technique = value; scheduleSave(); }, {
+      attrs: { list: 'techniques' },
+    }),
+    textField('Technik und Malgrund (wird angezeigt)', work.medium, (value) => { work.medium = value; scheduleSave(); }, {
       attrs: { list: 'mediums' },
     }),
-    dimensionsField(work),
+    saleField(work),
+    addedField(work),
     textField('Notiz (wird in der Detailansicht gezeigt)', work.note, (value) => {
       work.note = value;
       scheduleSave();
@@ -320,11 +382,7 @@ function createPanel(groupName, index) {
 
   const side = el('div', 'panel__side');
   side.append(
-    iconButton('▲', 'Nach oben schieben', () => moveWork(groupName, index, -1), { disabled: index === 0 }),
-    iconButton('▼', 'Nach unten schieben', () => moveWork(groupName, index, 1), {
-      disabled: index === group.works.length - 1,
-    }),
-    iconButton('✕', 'Diesen Eintrag löschen', () => deleteWork(groupName, index), {
+    iconButton('✕', 'Diesen Eintrag löschen', () => deleteWork(work), {
       className: 'icon-button--danger',
     }),
   );
@@ -335,9 +393,7 @@ function createPanel(groupName, index) {
 }
 
 function updatePanelState(panel) {
-  const groupName = panel.dataset.group;
-  const index = Number(panel.dataset.index);
-  const work = workAt(groupName, index);
+  const work = panelWork.get(panel);
   if (!work) return;
 
   const error = panel.querySelector('.panel__error');
@@ -372,47 +428,31 @@ function updatePanelState(panel) {
   }
 }
 
-function createGroup(groupName) {
-  const group = state.data[groupName];
-  const section = el('section', 'group');
-  section.append(el('h2', 'group__title', groupName));
-
-  const description = textField(
-    'Beschreibung dieser Gruppe',
-    group.description,
-    (value) => { group.description = value; scheduleSave(); },
-    { wide: true, type: 'textarea' },
-  );
-  description.classList.add('group__description');
-  section.append(description);
-
-  const list = el('div', 'group__works');
-  group.works.forEach((_, index) => list.append(createPanel(groupName, index)));
-  section.append(list);
-
-  const add = el('button', 'button', '+ Neues Bild hinzufügen');
-  add.type = 'button';
-  add.addEventListener('click', () => addWork(groupName));
-  section.append(add);
-
-  return section;
+function datalist(id, values) {
+  const list = el('datalist');
+  list.id = id;
+  for (const value of values) {
+    const option = el('option');
+    option.value = value;
+    list.append(option);
+  }
+  return list;
 }
 
 function render() {
-  groupsEl.textContent = '';
+  const add = el('button', 'button', '+ Neues Bild hinzufügen');
+  add.type = 'button';
+  add.addEventListener('click', addWork);
 
-  const datalist = el('datalist');
-  datalist.id = 'mediums';
-  for (const medium of allMediums()) {
-    const option = el('option');
-    option.value = medium;
-    datalist.append(option);
-  }
-  groupsEl.append(datalist);
+  const list = el('div', 'works');
+  list.append(...state.data.map((work) => createPanel(work)));
 
-  for (const groupName of Object.keys(state.data)) {
-    groupsEl.append(createGroup(groupName));
-  }
+  worksEl.replaceChildren(
+    datalist('techniques', allValues('technique')),
+    datalist('mediums', allValues('medium')),
+    add,
+    list,
+  );
   updateHeader();
 }
 
@@ -436,40 +476,32 @@ function updateHeader() {
 
 // --- editing ---------------------------------------------------------------
 
-function moveWork(groupName, index, direction) {
-  const works = state.data[groupName].works;
-  const target = index + direction;
-  if (target < 0 || target >= works.length) return;
-  [works[index], works[target]] = [works[target], works[index]];
-  render();
-  saveNow();
-}
-
-function deleteWork(groupName, index) {
-  const work = state.data[groupName].works[index];
+function deleteWork(work) {
   const name = work.title || 'dieser Eintrag';
   if (!confirm(`„${name}" wirklich aus der Galerie entfernen?\n\nDas Bild selbst bleibt erhalten.`)) return;
-  state.data[groupName].works.splice(index, 1);
+  state.data.splice(state.data.indexOf(work), 1);
   render();
   saveNow();
 }
 
-function addWork(groupName) {
-  const works = state.data[groupName].works;
-  const previous = works[works.length - 1];
-  works.push({
+function addWork() {
+  const previous = state.data[0];
+  const work = {
     image: '',
     title: '',
     year: String(new Date().getFullYear()),
+    technique: previous?.technique ?? '',
     medium: previous?.medium ?? '',
     dimensions: previous?.dimensions ?? '',
-  });
+    added: today(),
+  };
+  state.data.unshift(work);
+  sortWorks();
   render();
   saveNow();
-  const panels = groupsEl.querySelectorAll(`.panel[data-group="${CSS.escape(groupName)}"]`);
-  const last = panels[panels.length - 1];
-  last?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  last?.querySelector('select')?.focus();
+  const panel = panelOf(work);
+  panel?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  panel?.querySelector('select')?.focus({ preventScroll: true });
 }
 
 // --- publishing ------------------------------------------------------------
@@ -538,6 +570,7 @@ async function reload() {
   const body = await response.json();
   if (body.error) throw new Error(body.error);
   state.data = body.data;
+  sortWorks();
   state.images = body.images;
   dirty = false;
   render();
@@ -574,8 +607,8 @@ async function pollImages() {
     const images = body.images ?? [];
     if (images.join('\n') === state.images.join('\n')) return;
     state.images = images;
-    for (const panel of groupsEl.querySelectorAll('.panel')) {
-      const work = workAt(panel.dataset.group, Number(panel.dataset.index));
+    for (const panel of worksEl.querySelectorAll('.panel')) {
+      const work = panelWork.get(panel);
       if (!work) continue;
       fillImageOptions(panel.querySelector('.image-select'), work);
       panel.querySelector('.panel__thumb img').dataset.for = '';
@@ -599,6 +632,7 @@ async function init() {
     const body = await response.json();
     if (body.error) throw new Error(body.error);
     state.data = body.data;
+    sortWorks();
     state.images = body.images;
     render();
     setStatus('Alle Änderungen gespeichert', 'ok');

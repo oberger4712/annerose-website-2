@@ -30,7 +30,7 @@ const HOST = '127.0.0.1';
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
 // Key order used when writing paintings.json, so the file stays tidy no matter
 // in which order the browser sends the fields.
-const WORK_KEYS = ['image', 'title', 'year', 'medium', 'dimensions', 'note'];
+const WORK_KEYS = ['image', 'title', 'year', 'technique', 'medium', 'dimensions', 'added', 'forSale', 'note', 'hidden'];
 // Always written, even when empty, so the website never renders "undefined".
 const REQUIRED_KEYS = ['image', 'title'];
 
@@ -76,34 +76,32 @@ function parseJson(text) {
 // otherwise autosave fails while she is still typing. Missing image files are
 // caught later, when publishing.
 function normalize(data) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    throw new Error('Die Daten haben ein unerwartetes Format.');
+  if (!Array.isArray(data)) {
+    throw new Error('Die Daten haben ein unerwartetes Format. Bitte die Seite neu laden.');
   }
-  const result = {};
-  for (const [group, value] of Object.entries(data)) {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) {
-      throw new Error(`Die Gruppe "${group}" hat ein unerwartetes Format.`);
-    }
-    const works = Array.isArray(value.works) ? value.works : [];
-    result[group] = {
-      description: typeof value.description === 'string' ? value.description.trim() : '',
-      works: works.map((work, index) => normalizeWork(work, group, index)),
-    };
-  }
-  return result;
+  return data.map(normalizeWork);
 }
 
-function normalizeWork(work, group, index) {
+function normalizeWork(work, index) {
   if (!work || typeof work !== 'object' || Array.isArray(work)) {
-    throw new Error(`Eintrag ${index + 1} in "${group}" hat ein unerwartetes Format.`);
+    throw new Error(`Eintrag ${index + 1} hat ein unerwartetes Format.`);
   }
   const out = {};
   for (const key of WORK_KEYS) {
-    const value = typeof work[key] === 'string' ? work[key].trim() : '';
-    if (value || REQUIRED_KEYS.includes(key)) out[key] = value;
+    if (key === 'forSale') {
+      // Three states: true, false, or absent as long as nobody has decided.
+      if (typeof work.forSale === 'boolean') out.forSale = work.forSale;
+    } else if (key === 'hidden') {
+      // Boolean marker: kept out of the gallery grid, written only when set.
+      if (work.hidden === true) out.hidden = true;
+    } else {
+      const value = typeof work[key] === 'string' ? work[key].trim() : '';
+      if (key === 'added' && value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        throw new Error(`Eintrag ${index + 1} hat ein ungültiges Datum.`);
+      }
+      if (value || REQUIRED_KEYS.includes(key)) out[key] = value;
+    }
   }
-  // Boolean marker: kept out of the gallery grid, written only when set.
-  if (work.hidden === true) out.hidden = true;
   return out;
 }
 
@@ -117,19 +115,9 @@ async function writePaintings(data) {
 
 async function findMissingImages(data) {
   const available = new Set(await listImages());
-  const missing = [];
-  for (const [group, value] of Object.entries(data)) {
-    (value.works ?? []).forEach((work, index) => {
-      if (available.has(work.image)) return;
-      missing.push({
-        group,
-        index,
-        title: work.title || `Eintrag ${index + 1}`,
-        image: work.image,
-      });
-    });
-  }
-  return missing;
+  return data
+    .map((work, index) => ({ title: work.title || `Eintrag ${index + 1}`, image: work.image }))
+    .filter((work) => !available.has(work.image));
 }
 
 // --- publishing ------------------------------------------------------------

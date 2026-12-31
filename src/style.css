@@ -269,14 +269,31 @@ body {
   margin: 0;
 }
 
-.tag--gold {
-  display: inline-block;
-  font-size: 11px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--pig-gold-deep);
-  background: color-mix(in srgb, var(--pig-gold) 14%, var(--n-paper));
-  border: 1px solid color-mix(in srgb, var(--pig-gold) 30%, var(--n-paper));
-  padding: 4px 10px; border-radius: 2px;
+.gallery__sort {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.gallery__sort-label {
+  font-size: var(--fs-caption); color: var(--text-muted);
+}
+
+.gallery__sort-btn {
+  background: none; border: none; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  padding: 6px 0;
+  font-family: var(--font-text);
+  font-size: 14px; font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--dur-base), border-color var(--dur-base);
+}
+
+.gallery__sort-btn:hover { color: var(--text-strong); }
+.gallery__sort-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+.gallery__sort-btn[aria-pressed="true"] {
+  color: var(--text-strong);
+  border-bottom-color: var(--accent);
 }
 
 .gallery__grid {
@@ -288,41 +305,6 @@ body {
 .gallery__empty {
   color: var(--text-muted); font-size: var(--fs-body);
   grid-column: 1 / -1;
-}
-
-/* ── GALLERY GROUPS ──────────────────────────────────────────── */
-.gallery__group {
-  padding-top: clamp(40px, 6vw, 72px);
-  padding-bottom: clamp(40px, 6vw, 72px);
-  border-top: 1px solid var(--border-hair);
-}
-
-.gallery__group:first-child {
-  border-top: none;
-  padding-top: 0;
-}
-
-.gallery__group-header {
-  margin-bottom: clamp(24px, 3vw, 40px);
-}
-
-.gallery__group-title {
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.5vw, 26px);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--text-strong);
-  margin: 0 0 10px;
-  padding-left: 14px;
-  border-left: 3px solid var(--accent);
-}
-
-.gallery__group-desc {
-  margin: 0;
-  font-size: var(--fs-body);
-  color: var(--text-muted);
-  line-height: 1.65;
-  padding-left: 14px;
 }
 
 /* ── ARTWORK CARD ────────────────────────────────────────────── */
@@ -365,6 +347,14 @@ body {
   font-size: var(--fs-caption);
   color: var(--text-muted); line-height: 1.5;
 }
+
+.artwork-card__sale {
+  margin: 4px 0 0;
+  font-size: var(--fs-caption); font-weight: 600;
+  color: var(--text-muted); line-height: 1.5;
+}
+
+.artwork-card__sale--yes { color: var(--accent); }
 
 /* ── BIO SECTION ─────────────────────────────────────────────── */
 .bio { background: var(--surface-page); }

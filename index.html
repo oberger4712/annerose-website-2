@@ -50,6 +50,11 @@
   <section class="gallery" id="gallery">
     <div class="gallery__header">
       <h2 class="gallery__title">Galerie</h2>
+      <div class="gallery__sort" role="group" aria-label="Galerie sortieren">
+        <span class="gallery__sort-label">Sortieren nach</span>
+        <button type="button" class="gallery__sort-btn" data-sort="date" aria-pressed="true">Neueste</button>
+        <button type="button" class="gallery__sort-btn" data-sort="technique" aria-pressed="false">Technik</button>
+      </div>
     </div>
     <div id="gallery-content">
       <p class="gallery__empty">Werke werden geladen …</p>

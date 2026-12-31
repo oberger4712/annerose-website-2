@@ -1,7 +1,7 @@
 # Galerie-Editor
 
 Ein kleines Programm zum Bearbeiten der Galerie auf der Webseite. Damit lassen
-sich Bilder hinzufügen, ändern, umsortieren und löschen — ganz ohne die
+sich Bilder hinzufügen, ändern und löschen — ganz ohne die
 Datei `public/paintings.json` von Hand zu bearbeiten.
 
 Der Editor ist vollständig von der Webseite getrennt: er liegt komplett in
@@ -54,7 +54,17 @@ Für jedes Bild gibt es ein eigenes Feld mit:
   Ganz oben stehen unter „Neu" die Bilder, die in keinem
   anderen Eintrag vorkommen. Darunter stehen die übrigen — auswählen lassen
   sie sich trotzdem.
-- **Titel**, **Jahr**, **Technik**
+- **Titel**, **Jahr**
+- **Technik** — nur das kurze Stichwort, z. B. `Acryl`, `Gouache` oder `Öl`.
+  Danach können Besucher die Galerie sortieren, deshalb bitte immer gleich
+  schreiben.
+- **Technik und Malgrund** — der Text, der beim Bild steht, z. B.
+  „Acryl auf Leinwand".
+- **Verkäuflich?** — „Verkäuflich" oder „Unverkäuflich". Steht in der Galerie
+  und in der Detailansicht beim Bild. Solange nichts festgelegt ist, zeigt die
+  Webseite dazu nichts an.
+- **Hinzugefügt am** — wird bei neuen Bildern von selbst auf heute gesetzt.
+  Das Datum bestimmt die Reihenfolge: die neuesten Bilder stehen oben.
 - **Maße** — Breite und Höhe einzeln eintragen, das `×` und das `cm` kommen
   von selbst dazu.
 - **Notiz** — der längere Text, der in der Detailansicht erscheint.
@@ -63,13 +73,12 @@ Für jedes Bild gibt es ein eigenes Feld mit:
   lässt sich aber an anderer Stelle der Webseite anklicken (z. B. das Foto
   bei „Über mich"). Der Eintrag wird im Editor gestrichelt dargestellt.
 
-Rechts neben jedem Feld:
+Rechts neben jedem Bild:
 
-- **▲ / ▼** verschiebt das Bild in der Reihenfolge nach oben oder unten.
 - **✕** entfernt den Eintrag aus der Galerie. Die Bilddatei selbst bleibt
   erhalten.
 
-Unter jeder Gruppe gibt es **„+ Neues Bild hinzufügen"**.
+Ganz oben gibt es **„+ Neues Bild hinzufügen"**.
 
 Alles wird automatisch gespeichert, ein paar Sekunden nach der letzten
 Eingabe. Oben links steht, ob alles gespeichert ist.
@@ -82,7 +91,8 @@ Eingabe. Oben links steht, ob alles gespeichert ist.
 3. In der Auswahlliste **Bild** die neue Datei auswählen. Sie taucht dort von
    selbst auf, spätestens nach ein paar Sekunden — der Editor muss nicht neu
    gestartet werden.
-4. Titel, Jahr, Technik und Maße eintragen.
+4. Titel, Jahr, Technik und Maße eintragen und festlegen, ob das Bild
+   verkäuflich ist.
 
 ## Fehlende Bilder
 
@@ -131,8 +141,7 @@ wenn Olli sich das ansehen soll.
   sieht. Das automatische Neuladen der Webseite steckt bereits in
   `vite.config.js` und wurde nicht angefasst.
 - Beim Schreiben werden die Felder in fester Reihenfolge abgelegt
-  (`image, title, year, medium, dimensions, note`), leere optionale Felder
-  entfallen.
+  (siehe `WORK_KEYS` in `server.js`), leere optionale Felder entfallen.
 - „Änderungen Herunterladen" macht `git pull --ff-only` und weigert sich,
   solange es Änderungen an `public/paintings.json` oder `public/images` gibt,
   die noch nicht committet sind. Automatisches Zusammenführen wäre die einzige

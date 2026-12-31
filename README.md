@@ -17,15 +17,18 @@ All paintings are defined in **`public/paintings.json`**. Images go in **`public
 ### Add a painting
 
 1. Drop the image file into `public/images/`, e.g. `my-painting.jpg`
-2. Add an entry to `public/paintings.json`:
+2. Add an entry to the list in `public/paintings.json`:
 
 ```json
 {
   "image": "images/my-painting.jpg",
   "title": "Title of the work",
   "year": "2026",
-  "medium": "Acrylic on canvas",
+  "technique": "Acryl",
+  "medium": "Acryl auf Leinwand",
   "dimensions": "40 × 50 cm",
+  "added": "2026-12-31",
+  "forSale": true,
   "note": "Optional description shown in the detail view"
 }
 ```
@@ -55,9 +58,10 @@ Delete the entry from `paintings.json`. The image file can stay or be deleted to
 
 | Field | Effect |
 |-------|--------|
+| `"added"` | Date the painting was added (`YYYY-MM-DD`). The gallery shows the newest first; works of the same day keep their order in the file |
+| `"technique"` | Short name (`Gouache`, `Acryl`, `Öl`), used when visitors sort by technique. The displayed text is `medium` |
+| `"forSale"` | `true` shows "Verkäuflich", `false` shows "Unverkäuflich". Without it, nothing is shown |
 | `"hidden": true` | Not shown in the gallery grid, hero or prev/next. The detail view can still be opened from elsewhere (e.g. the "About the artist" photo) |
-
-Without these fields a painting only appears in the gallery grid.
 
 ### Contact address
 

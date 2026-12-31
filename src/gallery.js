@@ -1,8 +1,8 @@
 import { lenis, observeRevealElements } from './scroll.js';
 
-let paintings = [];     // flat list of visible works — used by hero, detail overlay
+let paintings = [];     // visible works in the current sort order — grid, detail overlay
 let hiddenWorks = [];   // works with "hidden": true — not in the gallery, openable via openDetail
-let galleryData = {};  // grouped by style — used for rendering
+let sortMode = 'date'; // key of SORTERS
 let imageSizes = {};   // originale Pixelmaße, erzeugt von scripts/generate-thumbs.js
 let openIndex = null;
 let detailToken = 0;   // verwirft Ladevorgänge, die durch schnelles Blättern überholt wurden
@@ -10,6 +10,16 @@ let detailToken = 0;   // verwirft Ladevorgänge, die durch schnelles Blättern 
 const THUMB_WIDTHS = [800, 1200];
 // Passend zum Grid: auto-fill minmax(280px, 1fr) in einem 1280px breiten Container.
 const GRID_SIZES = '(max-width: 679px) 92vw, (max-width: 1100px) 45vw, 300px';
+
+const HERO_IMAGE = 'images/two-of-us.jpg';
+
+// Neueste zuerst; bei gleichem Datum bleibt die Reihenfolge der Datei erhalten.
+const byDate = (a, b) => (b.added ?? '').localeCompare(a.added ?? '');
+const SORTERS = {
+  date: byDate,
+  technique: (a, b) =>
+    (a.technique ?? '').localeCompare(b.technique ?? '', 'de') || byDate(a, b),
+};
 
 // ── INIT ──────────────────────────────────────────────────────
 
@@ -27,10 +37,9 @@ export async function initGallery() {
       fetch(sizesUrl).catch(() => null),
     ]);
     if (!res.ok) throw new Error(res.status);
-    galleryData = await res.json();
-    const all = Object.values(galleryData).flatMap((g) => g.works ?? []);
+    const all = await res.json();
     // "hidden" works stay out of grid, hero and prev/next, but can be opened directly.
-    paintings = all.filter((w) => !w.hidden);
+    paintings = all.filter((w) => !w.hidden).sort(SORTERS[sortMode]);
     hiddenWorks = all.filter((w) => w.hidden);
     if (sizesRes?.ok) imageSizes = await sizesRes.json().catch(() => ({}));
   } catch (e) {
@@ -42,18 +51,19 @@ export async function initGallery() {
 
   renderHero();
   renderBio();
+  initSort();
   renderGallery();
 }
 
 // ── HERO ──────────────────────────────────────────────────────
 
 function renderHero() {
-  const p = paintings[0];
+  const p = paintings.find((w) => w.image === HERO_IMAGE);
   if (!p) return;
 
   const img = document.getElementById('hero-img');
   // LCP-Bild: nicht lazy, größere Darstellung als im Grid.
-  applyThumb(img, 'images/two-of-us.jpg', {
+  applyThumb(img, HERO_IMAGE, {
     sizes: '(max-width: 679px) 92vw, 640px',
     lazy: false,
   });
@@ -91,6 +101,22 @@ function renderBio() {
   if (fig) observeRevealElements(fig.parentElement);
 }
 
+// ── SORTING ───────────────────────────────────────────────────
+
+function initSort() {
+  const buttons = document.querySelectorAll('.gallery__sort-btn');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.sort === sortMode) return;
+      sortMode = button.dataset.sort;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      // Auch Vor/Zurück in der Detailansicht folgt damit der gewählten Reihenfolge.
+      paintings.sort(SORTERS[sortMode]);
+      renderGallery();
+    });
+  });
+}
+
 // ── GALLERY GRID ──────────────────────────────────────────────
 
 function renderGallery() {
@@ -101,49 +127,31 @@ function renderGallery() {
     return;
   }
 
-  container.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'gallery__grid';
 
-  let flatIndex = 0;
+  paintings.forEach((p, i) => {
+    const sale = saleLabel(p);
+    const fig = document.createElement('figure');
+    fig.className = 'artwork-card reveal';
+    fig.setAttribute('aria-label', p.title);
+    fig.innerHTML =
+      `<div class="artwork-card__frame">
+        <img ${thumbAttrs(p.image)} alt="${esc(p.title)}">
+      </div>
+      <figcaption>
+        <h3 class="artwork-card__title">${esc(p.title)}${p.year ? `<span>, ${esc(p.year)}</span>` : ''}</h3>
+        ${(p.medium || p.dimensions)
+          ? `<p class="artwork-card__meta">${[p.medium, p.dimensions].filter(Boolean).map(esc).join('  ·  ')}</p>`
+          : ''}
+        ${sale ? `<p class="artwork-card__sale${p.forSale ? ' artwork-card__sale--yes' : ''}">${sale}</p>` : ''}
+      </figcaption>`;
+    fig.addEventListener('click', () => openDetail(i));
+    grid.appendChild(fig);
+  });
 
-  for (const [styleName, group] of Object.entries(galleryData)) {
-    const works = (group.works ?? []).filter((w) => !w.hidden);
-    if (!works.length) continue;
-
-    const section = document.createElement('div');
-    section.className = 'gallery__group';
-    section.innerHTML =
-      `<div class="gallery__group-header">
-        <h3 class="gallery__group-title">${esc(styleName)}</h3>
-        ${group.description ? `<p class="gallery__group-desc">${esc(group.description)}</p>` : ''}
-      </div>`;
-
-    const grid = document.createElement('div');
-    grid.className = 'gallery__grid';
-
-    works.forEach((p) => {
-      const i = flatIndex++;
-      if (i === 0) return;
-      const fig = document.createElement('figure');
-      fig.className = 'artwork-card reveal';
-      fig.setAttribute('aria-label', p.title);
-      fig.innerHTML =
-        `<div class="artwork-card__frame">
-          <img ${thumbAttrs(p.image)} alt="${esc(p.title)}">
-        </div>
-        <figcaption>
-          <h3 class="artwork-card__title">${esc(p.title)}${p.year ? `<span>, ${esc(p.year)}</span>` : ''}</h3>
-          ${(p.medium || p.dimensions)
-            ? `<p class="artwork-card__meta">${[p.medium, p.dimensions].filter(Boolean).map(esc).join('  ·  ')}</p>`
-            : ''}
-        </figcaption>`;
-      fig.addEventListener('click', () => openDetail(i));
-      grid.appendChild(fig);
-    });
-
-    section.appendChild(grid);
-    container.appendChild(section);
-    observeRevealElements(grid);
-  }
+  container.replaceChildren(grid);
+  observeRevealElements(grid);
 }
 
 // ── DETAIL OVERLAY ────────────────────────────────────────────
@@ -204,6 +212,8 @@ function openDetail(target) {
   fields.innerHTML = '';
   if (p.medium)     fields.append(detailField('Technik', p.medium));
   if (p.dimensions) fields.append(detailField('Maße',    p.dimensions));
+  const sale = saleLabel(p);
+  if (sale)         fields.append(detailField('Verfügbarkeit', sale));
 
   const note = document.getElementById('detail-note');
   if (p.note) { note.textContent = p.note; note.style.display = ''; }
@@ -257,6 +267,13 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ── HELPERS ───────────────────────────────────────────────────
+
+// Ohne Angabe wird nichts angezeigt — lieber keine Aussage als eine falsche.
+function saleLabel(work) {
+  if (work.forSale === true)  return 'Verkäuflich';
+  if (work.forSale === false) return 'Unverkäuflich';
+  return '';
+}
 
 // images/ophelia.jpg  →  images/thumbs/ophelia-800.webp
 function thumbUrl(image, width) {
