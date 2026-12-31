@@ -130,6 +130,9 @@ function renderGallery() {
   const grid = document.createElement('div');
   grid.className = 'gallery__grid';
 
+  // „Neu" tragen alle Werke mit dem jüngsten Datum — das können mehrere sein.
+  const newest = paintings.reduce((max, p) => ((p.added ?? '') > max ? p.added : max), '');
+
   paintings.forEach((p, i) => {
     const sale = saleLabel(p);
     const fig = document.createElement('figure');
@@ -138,6 +141,7 @@ function renderGallery() {
     fig.innerHTML =
       `<div class="artwork-card__frame">
         <img ${thumbAttrs(p.image)} alt="${esc(p.title)}">
+        ${newest && p.added === newest ? '<span class="artwork-card__badge">Neu</span>' : ''}
       </div>
       <figcaption>
         <h3 class="artwork-card__title">${esc(p.title)}${p.year ? `<span>, ${esc(p.year)}</span>` : ''}</h3>

@@ -314,6 +314,7 @@ body {
 }
 
 .artwork-card__frame {
+  position: relative;
   background: var(--n-paper);
   padding: clamp(14px, 4%, 32px);
   box-shadow: var(--shadow-frame);
@@ -330,6 +331,16 @@ body {
 
 .artwork-card__frame img {
   display: block; width: 100%; height: auto; object-fit: contain;
+}
+
+.artwork-card__badge {
+  position: absolute; top: -14px; right: -14px;
+  width: 54px; height: 54px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pig-gold); color: var(--n-ink);
+  font-size: 14px; font-weight: 700;
+  box-shadow: var(--shadow-frame);
+  transform: rotate(8deg);
 }
 
 .artwork-card__title {
